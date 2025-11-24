@@ -1,0 +1,230 @@
+/* our fonts for the page, we're using the Poppins family font from google*/
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
+
+/* setting the font*/
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    font-style: italic;
+}
+/*Adding background*/
+/* Since in body, it's the entire thing instead of 
+just a part (which would be with p (paragraph))*/
+body{
+    background: url("backgrounds/green\ graph.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    overflow-x: hidden;
+    overflow-y: scroll;
+    
+    
+}
+
+.NAV{
+    position: fixed;
+    top: 0;
+    display: flex;
+    justify-content: space-around;
+    width: 100%;
+    height: 100px;
+    line-height: 100px;
+    background: linear-gradient(rgba(70, 77, 53, 0.4), transparent);
+    z-index: 100;
+}
+/*For color of logo*/
+.NAV-LOGO p{
+    color:	#99a98f;
+    font-size: 36px;
+    font-weight: 800;
+
+}
+/*For pages menu*/
+.NAV-MENU ul{
+   display: flex;
+}
+/*How menu looks*/
+.NAV-MENU ul li{
+    list-style-type: none;
+}
+/*For color of pages in menu*/
+.NAV-MENU ul li .link{
+    text-decoration: none;
+    font-weight: 600;
+    color: #738678;
+    padding-bottom: 15px;
+    margin: 0 25px;
+}
+/*When link hovered over with mouse, underlined to let know engaged*/
+.link:hover, .active{
+    border-bottom: 2px solid #adba91;
+}
+/*Setting style and how long it takes to change color 
+when hovered over of buttons*/
+.NAV-BUTTON .button{
+    width: 130px;
+    height: 40px;
+    font-weight: 500;
+    background: #dbead2;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: .3s ease;
+}
+/*When reg. hovered over with mouse, changes color to let know engaged*/
+.button:hover{
+    background: #738678;
+}
+#registerbutt{
+    margin-left: 15px;
+}
+/*Setting color for log. button*/
+.button.button-log{
+background:#738678;   
+}
+/*When log. hovered over with mouse, changes color to let know engaged*/
+.button.button.button-log:hover{
+    background: #4d5d53;
+}
+.NAV-MENU-BUTTON{
+    display: none;
+}
+
+
+/* making the homepage responsive so that it 
+responds to different screen shapes and sizes*/
+@media only screen and (max-width: 786px){
+    .NAV-BUTTON{
+        display: none;
+    }
+    .NAV-MENU.responsive{
+        top: 100px;
+    }
+    .NAV-MENU{
+        position: absolute;
+        top: -800px;
+        display: flex;
+        justify-content: center;
+        background: rgba(220, 227, 199, 0.2);
+        width:100%;
+        height: 90vh;
+        backdrop-filter: blur(20px);
+        transition: .3s;;
+    }
+    .NAV-MENU ul{
+        flex-direction: column;
+        text-align: center;
+
+    }
+    .NAV-MENU-BUTTON{
+        display: block;
+    }
+    .NAV-MENU-BUTTON i{
+        font-size: 24px;
+        color:#99a98f;
+        padding: 10px;
+        background: rgba(220, 227, 199, 0.2);
+        border-radius: 50%;
+        cursor: pointer;
+        transition: .3s;
+    }
+    .NAV-MENU-BUTTON i:hover{
+        background: rgba(220, 227, 199, 0.16);
+
+    }
+}
+/*for mobile screens*/
+@media only screen and (max-width: 540px){
+    .WRAPPER{
+        min-height: 100vh;
+    }
+    .FORM-BOX{
+        width: 100%;
+        height: 500px;
+    }
+    .REG-CONTAINER, .LOG-CONTAINER{
+        width: 100%;
+        padding: 0 20px;
+    }
+    .REG-CONTAINER .REG-FORMS{
+        flex-direction: column;
+        gap: 0;
+    }
+}
+html{
+    box-sizing: border-box;
+}
+*, *:before, *:after{
+    box-sizing: inherit;
+}
+.column{
+    float: left;
+    width: 40%;
+    margin-bottom: 500px;
+    padding: 0 16px;
+}
+.card{
+    box-shadow: 0 8px 16px 0 rgba(220, 227, 199, 0.2) ;
+    margin: 8px;
+}
+.about-section{
+    padding: 240px;
+    text-align: center;
+    background: url("backgrounds/the\ real\ growth\ is.jpg");
+    background-size:auto;
+    background-repeat:repeat-x;
+    background-attachment:fixed;
+    color:#99a98f;
+}
+.about-section span{
+    font-weight: 800;
+    font-size: 45px;
+}
+.the-team h2{
+    text-align: center;
+    font-weight: 800;
+    font-size: 36px;
+    color: #738678;
+}
+.container{
+    text-align: center;
+    padding: 0 16px;
+}
+.container h{
+    font-weight: 800;
+    font-size: 24px;
+    color:#738678;
+}
+.container::after, .row::after{
+    content:"";
+    clear: both;
+    display: table;
+}
+.title{
+    padding: 20px;
+    font-weight: 800;
+    font-size: 20px;
+   color:#99a98f;
+}
+.info p{
+    padding: 12px;
+    font-weight: 800;
+    font-size: 16px;
+    color: #738678;
+}
+@media screen and (max-width:786){
+    .column{
+        width:100%;
+        display:block;
+    }
+}
+@media screen and (max-width:680){
+    .column{
+        width:100%;
+        display:block;
+    }
+}
+

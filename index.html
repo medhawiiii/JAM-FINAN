@@ -1,0 +1,170 @@
+<!-- Stating we're using html-->
+<!Doctype html> 
+<!-- Will be in english-->
+<html lang="en">  
+<!-- Head contains information about the page-->
+<head>              
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style.css">
+
+<!-- Declaring the title of the web page-->
+    <title>JAM-FINANCE - login & registration </title>
+
+</head>
+
+<!-- What's going on in the body of the page-->
+<body>
+    <!-- div allows you to group a set of elements together-->
+    <div class="WRAPPER">
+        <!-- nav represents seciton of page that links to other pages
+        or to parts within the page (navigation links)-->
+        <nav class="NAV" >
+            <div class="NAV-LOGO">
+                <p>JAM-FINANCE</p>
+            </div>
+
+            <!-- Menu option for different pages-->
+            <div class="NAV-MENU" id="NAVMENU">
+                <!-- ul means unlisted item-->
+                <ul>
+                    <!-- li means listed item-->
+                    <li><a href="homepage.html" class="link">Home</a></li>
+                    <li><a href="calendar.html" class="link">Calender</a></li>
+                    <li><a href="account.html" class="link">Account</a></li>
+                    <li><a href="about.html" class="link">About</a></li>
+                    <li><a href="index.html" class="link active">Login</a></li>
+
+                </ul>
+            </div>
+
+            <!-- Buttons for signing in/registering-->
+            <div class="NAV-BUTTON">
+
+                <button class="button button-log" id="loginbutt" onclick="login()">Login</button>
+                <button class="button" id="registerbutt" onclick="register()">Register</button>
+            </div>
+            <!-- Creating button for user to click to sign in-->
+            <div class="NAV-MENU-BUTTON">
+                <i class="bx bx-menu" onclick="menuFunction()"></i>  
+            </div>
+        </nav>
+
+<!------------ Form boxes for login and registration pages ---------->
+
+    <div class="FORM-BOX">
+
+        <!----------------- Form box login ----------------->
+
+        <div class="LOG-CONTAINER" id="login">
+            <div class="top">
+                <span>Don't Have An Account? <a href="#" onclick="register()">Sign Up Here!</a></span>
+                <header>Login</header>
+            </div>
+            <div class="INPUT-BOX">
+                <input type="text" class="INPUT-FIELD" placeholder="username or email">
+                <i class="bx bx-user"></i>  
+            </div>
+            <div class="INPUT-BOX">
+                <input type="password" class="INPUT-FIELD" placeholder="password">
+                <i class="bx bx-lock"></i>  
+            </div>
+            <div class="INPUT-BOX">
+                <input type="submit" class="submit" value="Sign In" onclick="document.location='homepage.html'">
+            </div>
+            <div class="COMPLETE">
+                <div class="first">
+                    <input type="checkbox" id="LOG-CHECK">
+                    <label for="LOG-CHECK">Remember Login</label>
+                </div>
+                <div class="second">
+                    <label<a heref="#">Forgot Password?</a></label>
+                </div>
+            </div>
+        </div>
+
+        <!------------------ Form box for registration ----------------->
+        <div class="REG-CONTAINER" id="register">
+                <div class="top">
+                    <span>Already Have An Account? <a href="#" onclick="login()">Login</a></span>
+                    <header>Sign Up</header>
+                </div>
+                <div class="REG-FORMS">
+                    <div class="INPUT-BOX">
+                        <input type="text" class="INPUT-FIELD" placeholder="first name">
+                        <i class="bx bx-user"></i>  
+                    </div>
+                    <div class="INPUT-BOX">
+                        <input type="text" class="INPUT-FIELD" placeholder="last name">
+                        <i class="bx bx-user"></i>  
+                    </div>
+                </div>
+                <div class="INPUT-BOX">
+                    <input type="text" class="INPUT-FIELD" placeholder="email">
+                    <i class="bx bx-envelope"></i>  
+                </div>
+                <div class="INPUT-BOX">
+                    <input type="password" class="INPUT-FIELD" placeholder="password">
+                    <i class="bx bx-lock"></i>  
+                </div>
+                <div class="INPUT-BOX">
+                    <input type="submit" class="submit" value="Register" onclick="login()">
+                </div>
+                <div class="COMPLETE">
+                    <div class="first">
+                        <input type="checkbox" id="REG-CHECK">
+                        <label for="REG-CHECK">Remember </label>
+                    </div>
+                    <div class="second">
+                        <label<a heref="#">Terms & Conditions</a></label>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- Making menu functional and responsive (using javascript)-->
+<script>
+    function menuFunction(){
+        var i = document.getElementById("NAVMENU");
+
+        if(i.className === "NAV-MENU"){
+            i.className += " responsive";
+        }
+        else{
+            i.className = "NAV-MENU";
+        }
+    }
+</script>
+
+<!-- Making buttons for signing in/registering responsive when clicked-->
+<script>
+    var a = document.getElementById("loginbutt");
+    var b = document.getElementById("registerbutt");
+    var c = document.getElementById("login");
+    var d = document.getElementById("register");
+
+    function login(){
+        c.style.left = "4px";
+        d.style.right = "-520px";
+        a.className += " button-log";
+        b.className = "button";
+        c.style.opacity = 1;
+        d.style.opacity = 0;
+    }
+    function register(){
+        c.style.left = "-510px";
+        d.style.right = "5px";
+        a.className = "button";
+        b.className += " button-log";
+        c.style.opacity = 0;
+        d.style.opacity = 1;
+    }
+</script>
+
+</body>
+</html>
+
+<!--    in the future use functions to go to pages (onclick for reg./log. pg rn and) instead of just doc.location="pageName.html"   -->

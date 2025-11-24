@@ -1,0 +1,93 @@
+<!-- Stating we're using html-->
+<!Doctype html> 
+<html lang="en">  
+<head>              
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name = "viewport" content="width=device-width,initial-scale=1.0">
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="style-about.css">
+
+<!-- Declaring the title of the web page-->
+    <title>JAM-FINANCE - About Us</title>
+</head>
+
+<!-- What's going on in the body of the page-->
+<body>
+        <nav class="NAV" >
+            <div class="NAV-LOGO">
+                <p>JAM-FINANCE .</p>
+            </div>  
+            <!-- Menu option for different pages-->
+            <div class="NAV-MENU" id="NAVMENU">
+                <ul>
+                    <li><a href="homepage.html" class="link">Home</a></li>
+                    <li><a href="calendar.html" class="link">Calendar</a></li>
+                    <li><a href="account.html" class="link">Account</a></li>
+                    <li><a href="about.html" class="link active">About</a></li>
+                    <!--<li><a href="index.html" class="link">Login</a></li>-->
+                    
+                </ul>
+            </div>
+            <!-- Buttons for signing in/registering-->
+            <div class="NAV-BUTTON">  
+                <button class="button button-log" id="loginbutt" onclick="document.location='index.html'">Login</button>
+                <button class="button" id="registerbutt" onclick="document.location='index.html'">Register</button>
+            </div>
+            <!-- Creating button for user to click to sign in-->
+            <div class="NAV-MENU-BUTTON">
+            <i class="bx bx-menu" onclick="menuFunction()"></i>  
+            </div>
+        </nav>
+
+    <!-- Making menu functional and responsive (using javascript)-->
+<script>
+    function menuFunction(){
+        var i = document.getElementById("NAVMENU");
+
+        if(i.className === "NAV-MENU"){
+            i.className += " responsive";
+        }else{
+            i.className = "NAV-MENU";
+        }
+    }
+</script>
+
+ <!-- Making about us "cards"-->
+<div class="about-section">
+    <span>About Us</span>
+</div>
+<div class="the-team">
+    <h2 style="text-align: center">The Team</h2>
+</div>
+<div class="row">
+    <div class="column">
+        <div class="card">
+            <img src="backgrounds/green cat- yuh dont know my password (1).jpg" alt="Adrienne" style="width:100%">
+            <div class="container">
+                <h>Adrieene Ayala</h>
+                <p class="title">+ Co-Founder & Developer</p>
+                <div class="info">
+                    <p>+ Junior Computer Science Student at SNHU</p>
+                    <p>+ email: adrieene@example.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="column">
+        <div class="card">
+            <img src="backgrounds/green cat- help me.jpg" alt="Medhawi" style="width:100%">
+            <div class="container">
+                <h> Medhawi Bista</h>
+                <p class="title">+ Co-Founder & Developer</p>
+                <div class="info">
+                    <p>+ Junior Computer Science Student at SNHU</p>
+                    <p>+ email: medhawi@example.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
